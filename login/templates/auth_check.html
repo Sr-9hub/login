@@ -1,0 +1,37 @@
+<!--generate by ai-->
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>صفحه ورود</title>
+</head>
+<body>
+    <h2>ورود با شماره تلفن و کد ملی</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>شماره تلفن:</label>
+        <input type="text" name="phone" required><br><br>
+
+        <label>کد ملی:</label>
+        <input type="text" name="national_code" required><br><br>
+
+        <label>رمز عبور:</label>
+        <input type="password" name="password" required><br><br>
+
+        <button type="submit">ورود</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    {% if success %}
+        <h3>لیست کاربران:</h3>
+        <ul>
+            {% for u in users %}
+                <li>{{ u.full_name }} - {{ u.phone }} - {{ u.national_code }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
